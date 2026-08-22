@@ -1,4 +1,6 @@
 const connectDB=require("./config/db")
+const authRoutes=require('./routes/authRoutes');
+const testRoutes = require("./routes/testRoutes");
 const express=require('express');
 const cors=require('cors');
 require('dotenv').config();
@@ -6,6 +8,9 @@ const app=express();
 connectDB();
 app.use(cors());
 app.use(express.json());
+app.use("/api/auth",authRoutes);
+app.use("/api/test", testRoutes);
+// app.use("/api/auth/",authRoutes);
 app.get("/",(req,res)=>{
     res.json({message:"Blog API is running"});
 });
