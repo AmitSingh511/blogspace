@@ -1,7 +1,13 @@
 import { useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { getPost, deletePost, getComments, createComment } from "../api/posts";
+import {
+  getPost,
+  deletePost,
+  getComments,
+  createComment,
+  deleteComment,
+} from "../api/posts";
 function PostDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -80,6 +86,17 @@ function PostDetails() {
       setCommentSubmitting(false);
     }
   };
+  const handleDeleteComment = async (commentId) => {
+    try {
+      const token = localStorage.getItem("token");
+      await deleteComment(commentId, token);
+      queryClient.invalidateQueries({
+        queryKey: ["comments", id],
+      });
+    } catch (error) {
+      alert(error.message);
+    }
+  };
   return (
     <div>
       <Link to="/">← Back to Posts</Link>
@@ -123,6 +140,11 @@ function PostDetails() {
               <div key={comment._id}>
                 <p>{comment.body}</p>
                 <p>By: {comment.author.name}</p>
+                {comment.author._id === currentUserId && (
+                  <button onClick={() => handleDeleteComment(comment._id)}>
+                    Delete
+                  </button>
+                )}
               </div>
             ))
           )}
