@@ -1,9 +1,11 @@
 const Post=require("../models/Posts");
+const sanitizeHTML = require("../utils/sanitize");
 const createPost=async(req,res)=>{
     try{
-       const{title,body}=req.body;
+       const{title,body,tags}=req.body;
+       const cleanBody=sanitizeHTML(body);
        const post=await Post.create({
-        title,body,author:req.userId
+        title,body:cleanBody,tags,author:req.userId,
        });
        res.status(200).json({
          message: "Post created successfully",
@@ -20,7 +22,15 @@ catch (error) {
 };
 const getPosts = async (req, res) => {
     try {
-        const posts = await Post.find();
+           const { tag } = req.query;
+           let posts;
+         if (tag) {
+      posts = await Post.find({ tags: tag }).populate("author", "name email");
+        
+    } else {
+      posts = await Post.find().populate("author", "name email");
+          
+    }
 
         res.status(200).json({
             posts
@@ -36,7 +46,7 @@ const getPosts = async (req, res) => {
 };
 const getPostById = async (req, res) => {
     try {
-        const post = await Post.findById(req.params.id);
+        const post = await Post.findById(req.params.id).populate("author","name email");
 
         if (!post) {
             return res.status(404).json({
@@ -58,7 +68,7 @@ const getPostById = async (req, res) => {
 };
 const updatePost = async (req, res) => {
     try {
-        const { title, body } = req.body;
+        const { title, body,tags } = req.body;
 
         const post = await Post.findById(req.params.id);
 
@@ -73,10 +83,10 @@ const updatePost = async (req, res) => {
                 message: "You are not allowed to update this post"
             });
         }
-
+           const cleanBody = sanitizeHTML(body);
         post.title = title;
-        post.body = body;
-
+        post.body = cleanBody;
+        post.tags = tags;
         await post.save();
 
         res.status(200).json({
