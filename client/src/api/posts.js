@@ -107,3 +107,24 @@ export const deleteComment = async (commentId, token) => {
 
   return data;
 };
+export const uploadImage = async (image, token) => {
+  const formData = new FormData();
+
+  formData.append("image", image);
+
+  const response = await fetch(`${API_URL}/api/uploads`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    body: formData,
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to upload image");
+  }
+
+  return data;
+};

@@ -2,10 +2,10 @@ const Post=require("../models/Posts");
 const sanitizeHTML = require("../utils/sanitize");
 const createPost=async(req,res)=>{
     try{
-       const{title,body,tags}=req.body;
+       const{title,body,tags,image}=req.body;
        const cleanBody=sanitizeHTML(body);
        const post=await Post.create({
-        title,body:cleanBody,tags,author:req.userId,
+        title,body:cleanBody,tags,image,author:req.userId,
        });
        res.status(200).json({
          message: "Post created successfully",
