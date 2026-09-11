@@ -146,11 +146,24 @@ function PostDetails() {
     if (!replyBody.trim()) return;
 
     try {
-      await createComment(id, replyBody, token, replyingTo);
+      console.log("Sending reply...");
+      console.log("Body:", replyBody);
+      console.log("Parent:", replyingTo);
+
+      const result = await createComment(id, replyBody, token, replyingTo);
+
+      console.log("Reply created:", result);
+
       setReplyBody("");
       setReplyingTo(null);
-      queryClient.invalidateQueries({ queryKey: ["comments", id] });
+
+      await queryClient.refetchQueries({
+        queryKey: ["comments", id],
+      });
+
+      console.log("Comments refetched");
     } catch (err) {
+      console.error("Reply error:", err);
       setCommentError(err.message);
     }
   };
@@ -231,61 +244,39 @@ function PostDetails() {
         >
           {/* Avatar */}
           <div
-            className={`w-9 h-9 shrink-0 rounded-full border flex items-center justify-center text-xs font-semibold ${colorForName(
+            className={`w-8 h-8 shrink-0 rounded-full border flex items-center justify-center text-xs font-semibold ${colorForName(
               comment.author?.name,
             )}`}
           >
             {initials(comment.author?.name)}
           </div>
 
-          {/* Comment Content */}
+          {/* Comment content */}
           <div className="flex-1 min-w-0">
-            {/* Author + Date + Options */}
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <p className="text-sm font-semibold text-white truncate">
-                  {comment.author?.name || "Anonymous"}
-                </p>
+            {/* Author + date */}
+            <div className="flex items-center gap-2">
+              <span className="font-semibold text-sm text-white">
+                {comment.author?.name}
+              </span>
 
-                {comment.createdAt && (
-                  <span className="text-xs text-slate-500 shrink-0">
-                    {new Date(comment.createdAt).toLocaleDateString()}
-                  </span>
-                )}
-              </div>
-
-              {comment.author?._id === currentUserId ? (
-                <button
-                  type="button"
-                  onClick={() => handleDeleteComment(comment._id)}
-                  className="text-xs text-red-400 hover:text-red-300 transition-colors shrink-0"
-                >
-                  Delete
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  aria-label="More options"
-                  className="text-slate-500 hover:text-slate-300 shrink-0"
-                >
-                  <MoreVertical size={15} />
-                </button>
-              )}
+              <span className="text-xs text-slate-500">
+                {new Date(comment.createdAt).toLocaleDateString()}
+              </span>
             </div>
 
             {/* Body */}
-            <p className="text-sm text-slate-300 mt-1 leading-relaxed break-words">
+            <p className="text-sm text-slate-300 mt-1 break-words">
               {comment.body}
             </p>
 
             {/* Actions */}
             <div className="flex items-center gap-4 mt-2">
+              {/* Like */}
               <button
-                type="button"
                 onClick={() => handleLikeComment(comment._id)}
-                className={`flex items-center gap-1.5 text-xs transition-colors ${
+                className={`flex items-center gap-1 text-xs transition ${
                   isLiked
-                    ? "text-emerald-400 font-semibold"
+                    ? "text-emerald-400"
                     : "text-slate-400 hover:text-emerald-400"
                 }`}
               >
@@ -293,12 +284,12 @@ function PostDetails() {
                 {comment.likes?.length || 0}
               </button>
 
+              {/* Dislike */}
               <button
-                type="button"
                 onClick={() => handleDislikeComment(comment._id)}
-                className={`flex items-center gap-1.5 text-xs transition-colors ${
+                className={`flex items-center gap-1 text-xs transition ${
                   isDisliked
-                    ? "text-red-400 font-semibold"
+                    ? "text-red-400"
                     : "text-slate-400 hover:text-red-400"
                 }`}
               >
@@ -306,71 +297,52 @@ function PostDetails() {
                 {comment.dislikes?.length || 0}
               </button>
 
+              {/* Reply */}
               <button
-                type="button"
-                onClick={() => {
-                  setReplyingTo(
-                    replyingTo === comment._id ? null : comment._id,
-                  );
-                  setReplyBody("");
-                }}
-                className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-indigo-300 transition-colors"
+                onClick={() => setReplyingTo(comment._id)}
+                className="flex items-center gap-1 text-xs text-slate-400 hover:text-indigo-400 transition"
               >
                 <MessageCircle size={14} />
                 Reply
               </button>
+              {/* Delete */}
+              {comment.author?._id?.toString() ===
+                currentUserId?.toString() && (
+                <button
+                  onClick={() => handleDeleteComment(comment._id)}
+                  className="text-xs text-red-400 hover:text-red-300 transition"
+                >
+                  Delete
+                </button>
+              )}
             </div>
 
-            {/* Reply Input */}
+            {/* Reply input */}
             {replyingTo === comment._id && (
-              <div className="mt-3">
-                <textarea
+              <div className="mt-3 flex gap-2">
+                <input
+                  type="text"
                   value={replyBody}
                   onChange={(e) => setReplyBody(e.target.value)}
-                  placeholder={`Reply to ${
-                    comment.author?.name || "this comment"
-                  }...`}
-                  className="w-full min-h-20 bg-slate-800/80 border border-white/10 rounded-xl p-3 text-sm text-white placeholder:text-slate-500 outline-none focus:border-indigo-400 resize-none"
+                  placeholder="Write a reply..."
+                  className="flex-1 bg-slate-900 border border-white/10 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
                 />
 
-                <div className="flex justify-end gap-2 mt-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setReplyingTo(null);
-                      setReplyBody("");
-                    }}
-                    className="px-3 py-1.5 text-xs text-slate-400 hover:text-white transition-colors"
-                  >
-                    Cancel
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleReply}
-                    className="px-3 py-1.5 text-xs bg-indigo-500 hover:bg-indigo-400 text-white font-medium rounded-lg transition-colors"
-                  >
-                    Reply
-                  </button>
-                </div>
+                <button
+                  onClick={handleReply}
+                  className="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white"
+                >
+                  <Send size={14} />
+                </button>
               </div>
             )}
 
-            {/* See Replies */}
-            {comment.replies.length > 0 && depth === 0 && (
+            {/* Replies toggle */}
+            {comment.replies?.length > 0 && (
               <button
-                type="button"
                 onClick={() => toggleReplies(comment._id)}
-                className="flex items-center gap-1.5 mt-3 text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors"
+                className="mt-3 text-xs text-indigo-400 hover:text-indigo-300 transition"
               >
-                <span
-                  className={`transition-transform ${
-                    isExpanded ? "rotate-180" : ""
-                  }`}
-                >
-                  ▾
-                </span>
-
                 {isExpanded
                   ? "Hide replies"
                   : `See ${comment.replies.length} ${
@@ -381,8 +353,8 @@ function PostDetails() {
           </div>
         </div>
 
-        {/* Nested Replies */}
-        {comment.replies.length > 0 && isExpanded && (
+        {/* Nested replies */}
+        {comment.replies?.length > 0 && isExpanded && (
           <div className="relative ml-5 sm:ml-7 border-l border-white/10 pl-3">
             {comment.replies.map((reply) => renderComment(reply, depth + 1))}
           </div>
@@ -390,7 +362,6 @@ function PostDetails() {
       </div>
     );
   };
-
   // Loading Screen
   if (isLoading) {
     return (
