@@ -11,14 +11,14 @@ const Landing = () => {
 
         <div className="flex items-center gap-3">
           <Link
-            to="/auth"
+            to="/auth?mode=login"
             className="px-4 py-2 text-sm font-medium text-slate-200 hover:text-white transition"
           >
             Login
           </Link>
 
           <Link
-            to="/auth"
+            to="/auth?mode=register"
             className="px-4 py-2.5 bg-white text-slate-900 text-sm font-semibold rounded-xl hover:bg-slate-100 transition"
           >
             Register
@@ -49,7 +49,7 @@ const Landing = () => {
 
           <div className="mt-9 flex flex-wrap gap-4">
             <Link
-              to="/auth"
+              to="/auth?mode=register"
               className="px-6 py-3 bg-indigo-500 text-white font-semibold rounded-xl hover:bg-indigo-400 transition shadow-lg"
             >
               Start Writing
@@ -128,7 +128,7 @@ const Landing = () => {
           </p>
 
           <Link
-            to="/auth"
+            to="/auth?mode=register"
             className="inline-block mt-7 px-7 py-3 bg-white text-slate-900 font-semibold rounded-xl hover:bg-slate-100 transition"
           >
             Create Your Account

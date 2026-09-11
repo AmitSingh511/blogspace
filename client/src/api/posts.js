@@ -67,7 +67,7 @@ export const getComments=async(postId)=>{
   }
   return response.json();
 };
-export const createComment = async (postId, body, token) => {
+export const createComment = async (postId, body, token, parentComment = null) => {
   const response = await fetch(
     `${API_URL}/api/posts/${postId}/comments`,
     {
@@ -76,7 +76,7 @@ export const createComment = async (postId, body, token) => {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ body }),
+      body: JSON.stringify({ body , parentComment}),
     }
   );
 
@@ -128,3 +128,25 @@ export const uploadImage = async (image, token) => {
 
   return data;
 };
+export const likeComment=async(commentId,token)=>{
+  const response=await fetch(`${API_URL}/api/posts/comments/${commentId}/like`,{
+    method:"PUT",headers:{Authorization:`Bearer ${token}`,},
+  });
+const data=await response.json();
+if(!response.ok){
+  throw new Error(data.message||"failed to like comment");
+}
+return data;
+} 
+export const dislikeComment=async(commentId,token)=>{
+  const response=await fetch(`${API_URL}/api/posts/comments/${commentId}/dislike`,
+    {
+      method:"PUT",headers:{Authorization:`Bearer ${token}`,},
+    }
+  );
+  const data=await response.json();
+  if(!response.ok){
+    throw new Error(data.message || "Failed to dislike comment");
+  }
+  return data;
+}

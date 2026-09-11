@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getPosts } from "./api/posts";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
-
+import { isTokenValid } from "../../server/utils/auth";
 import EditPost from "./pages/EditPost";
 import PostDetails from "./pages/PostDetails";
 import CreatePost from "./pages/CreatePost";
@@ -10,7 +10,7 @@ import Auth from "./pages/Auth";
 import Tags from "./pages/Tags";
 import TagPosts from "./pages/TagPosts";
 import Landing from "./pages/Landing";
-
+import AuthorProfile from "./pages/AuthorProfile";
 function Posts({ onLogout }) {
   const [selectedTag, setSelectedTag] = useState("");
 
@@ -316,8 +316,8 @@ function Posts({ onLogout }) {
 }
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    () => !!localStorage.getItem("token"),
+  const [isLoggedIn, setIsLoggedIn] = useState(() =>
+    isTokenValid(localStorage.getItem("token")),
   );
 
   const handleLogin = () => {
@@ -351,6 +351,7 @@ function App() {
         <Route path="/tags/:tag" element={<TagPosts />} />
 
         <Route path="/welcome" element={<Landing />} />
+        <Route path="/author/:authorId" element={<AuthorProfile />} />
       </Routes>
     </BrowserRouter>
   );

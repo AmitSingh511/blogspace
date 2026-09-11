@@ -127,4 +127,15 @@ const deletePost=async(req,res)=>{
         });
     }
 };
-module.exports={createPost,getPosts,getPostById,updatePost,deletePost};
+const getPostsByAuthor=async(req,res)=>{
+try{
+    const posts=await Post.find({author:req.params.authorId,}).populate("author","name email").sort({createdAt:-1});
+    res.json({posts});
+}catch(error){
+    console.error("GET POSTS BY AUTHOR ERROR:", error);
+      res.status(500).json({
+      message: "Failed to fetch author's posts",
+    });
+}
+}
+module.exports={createPost,getPosts,getPostById,updatePost,deletePost,getPostsByAuthor};

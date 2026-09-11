@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loginUser, registerUser } from "../api/auth";
-
+import { useSearchParams } from "react-router-dom";
 function Auth({ onLogin }) {
   const navigate = useNavigate();
-
-  const [isLogin, setIsLogin] = useState(true);
+  const [searchParams] = useSearchParams();
+  const [isLogin, setIsLogin] = useState(
+    searchParams.get("mode") !== "register",
+  );
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

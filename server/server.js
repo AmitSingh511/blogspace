@@ -3,6 +3,7 @@ const authRoutes=require('./routes/authRoutes');
 const postRoutes=require("./routes/postRoutes");
 const commentRoutes=require("./routes/commentRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
+const userRoutes = require("./routes/userRoutes");
 const express=require('express');
 const cors=require('cors');
 require('dotenv').config();
@@ -13,6 +14,7 @@ app.use(express.json());
 app.use("/api/auth",authRoutes);
 app.use("/api/posts",postRoutes);
 app.use("/api/posts",commentRoutes);
+app.use("/api/users", userRoutes);
 app.use("/uploads", express.static("uploads"));
 app.use("/api/uploads", uploadRoutes);
 app.get("/",(req,res)=>{

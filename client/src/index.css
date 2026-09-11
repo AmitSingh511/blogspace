@@ -53,3 +53,48 @@
   max-width: 100%;
   overflow-x: auto;
 }
+/* Post content scrollbar */
+.post-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.post-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.post-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(129, 140, 248, 0.35);
+  border-radius: 999px;
+}
+
+.post-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(129, 140, 248, 0.65);
+}
+
+/* Firefox */
+.post-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(129, 140, 248, 0.45) transparent;
+}
+/* Comment section scrollbar */
+.comment-scrollbar::-webkit-scrollbar {
+  width: 3px;
+}
+
+.comment-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.comment-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 999px;
+}
+
+.comment-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+.comment-scrollbar {
+  scrollbar-width: thin;
+   scrollbar-color: rgba(129, 140, 248, 0.45) transparent;
+}

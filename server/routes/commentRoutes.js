@@ -1,8 +1,10 @@
 const express=require("express");
 const router=express.Router();
-const{getComments,createComment,deleteComment}=require("../controllers/commentController");
+const{getComments,createComment,deleteComment,likeComment,dislikeComment}=require("../controllers/commentController");
 const authMiddleware=require("../middleware/authMiddleware");
 router.get("/:postId/comments",getComments);
 router.post("/:postId/comments",authMiddleware,createComment);
 router.delete("/comments/:commentId",authMiddleware,deleteComment);
+router.put("/comments/:commentId/like",authMiddleware,likeComment);
+router.put("/comments/:commentId/dislike",authMiddleware,dislikeComment);
 module.exports = router;
