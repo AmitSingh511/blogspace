@@ -217,7 +217,7 @@ function CreatePost() {
                 {imageUrl && !imageUploading && (
                   <div className="mt-4 overflow-hidden rounded-xl border border-white/10">
                     <img
-                      src={`${import.meta.env.VITE_API_URL}${imageUrl}`}
+                      src={imageUrl}
                       alt="Uploaded preview"
                       className="h-[300px] w-full object-cover"
                     />

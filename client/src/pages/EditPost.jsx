@@ -45,9 +45,9 @@ function EditPost() {
 
   if (isLoading) {
     return (
-      <div className="h-dvh flex items-center justify-center bg-gralinear-b from-slate-50 to-slate-100">
-        <div className="flex items-center gap-3 text-slate-500">
-          <div className="w-5 h-5 border-2 border-slate-300 border-t-indigo-600 rounded-full animate-spin" />
+      <div className="h-dvh flex items-center justify-center bg-linear-to-br from-slate-950 via-slate-900 to-indigo-950 text-white">
+        <div className="flex items-center gap-3 text-slate-300">
+          <div className="w-5 h-5 border-2 border-white/20 border-t-indigo-400 rounded-full animate-spin" />
           <span className="text-sm font-medium">Loading post...</span>
         </div>
       </div>
@@ -56,35 +56,35 @@ function EditPost() {
 
   if (isError) {
     return (
-      <div className="h-dvh flex items-center justify-center bg-linear-to-b from-slate-50 to-slate-100 px-4">
-        <div className="max-w-sm w-full bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-6 text-center">
-          <p className="text-sm font-semibold text-red-700 mb-1">
+      <div className="h-dvh flex items-center justify-center bg-linear-to-br from-slate-950 via-slate-900 to-indigo-950 px-4 text-white">
+        <div className="max-w-sm w-full bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 text-center shadow-2xl">
+          <p className="text-sm font-semibold text-red-300 mb-1">
             Couldn't load this post
           </p>
-          <p className="text-sm text-slate-500">{error.message}</p>
+          <p className="text-sm text-slate-400">{error.message}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="h-dvh flex flex-col bg-linear-to-b from-slate-50 to-slate-100 px-3 py-4 sm:px-4 sm:py-8">
+    <div className="h-dvh flex flex-col bg-linear-to-br from-slate-950 via-slate-900 to-indigo-950 px-3 py-4 text-white sm:px-4 sm:py-8">
       <div className="max-w-2xl w-full mx-auto flex flex-col flex-1 min-h-0">
         <div className="mb-3 sm:mb-6 shrink-0">
-          <p className="hidden sm:block text-sm font-medium text-indigo-600 mb-1">
+          <p className="hidden sm:block text-sm font-semibold uppercase tracking-widest text-indigo-300 mb-1">
             Editing
           </p>
-          <h1 className="text-xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-3xl font-bold text-white tracking-tight">
             Edit Post
           </h1>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-4 sm:p-8 flex flex-col flex-1 min-h-0"
+          className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl p-4 sm:p-8 flex flex-col flex-1 min-h-0"
         >
           {submitError && (
-            <p className="mb-3 shrink-0 text-sm text-red-700 bg-red-50 border border-red-100 rounded-lg px-4 py-2">
+            <p className="mb-3 shrink-0 text-sm text-red-300 bg-red-500/10 border border-red-400/20 rounded-lg px-4 py-2">
               {submitError}
             </p>
           )}
@@ -95,16 +95,16 @@ function EditPost() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Give your post a title"
-              className="w-full text-base sm:text-lg font-medium text-slate-900 placeholder:text-slate-300 placeholder:font-normal border-0 border-b-2 border-slate-200 px-0 py-2 focus:outline-none focus:border-indigo-500 transition-colors"
+              className="w-full bg-transparent text-base sm:text-lg font-medium text-white placeholder:text-slate-500 placeholder:font-normal border-0 border-b border-white/10 px-0 py-2 focus:outline-none focus:border-indigo-400 transition-colors"
             />
           </div>
 
-          <div className="flex-1 min-h-0 my-3 sm:my-4 rounded-xl border border-slate-200 focus-within:ring-2 focus-within:ring-indigo-500/30 focus-within:border-indigo-400 overflow-y-auto transition-all">
+          <div className="flex-1 min-h-0 my-3 sm:my-4 rounded-2xl border border-white/10 focus-within:ring-2 focus-within:ring-indigo-500/20 focus-within:border-indigo-400/40 overflow-y-auto transition-all">
             <RichTextEditor content={body} onChange={setBody} />
           </div>
 
           <div className="shrink-0">
-            <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1.5">
               Tags
             </label>
             <input
@@ -112,7 +112,7 @@ function EditPost() {
               value={tags}
               onChange={(e) => setTags(e.target.value)}
               placeholder="react, mongodb, javascript"
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition-all"
+              className="w-full rounded-xl border border-white/10 bg-slate-950/40 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400/40 transition-all"
             />
           </div>
 
@@ -120,14 +120,14 @@ function EditPost() {
             <button
               type="button"
               onClick={() => navigate(`/posts/${id}`)}
-              className="px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+              className="px-3 py-2 text-sm font-medium text-slate-400 hover:text-white transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-xl shadow-sm hover:bg-indigo-700 hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="px-5 py-2.5 bg-indigo-500 text-white text-sm font-semibold rounded-xl shadow-lg shadow-indigo-500/20 hover:bg-indigo-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               {isSubmitting ? "Updating..." : "Update"}
             </button>

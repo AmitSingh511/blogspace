@@ -1,8 +1,9 @@
 const express = require("express");
 
-const { getUserById } = require("../controllers/userController");
+const { getUserById, checkUsername, } = require("../controllers/userController");
 
 const router = express.Router();
+router.get("/check-username", checkUsername);
 
 router.get("/:userId", getUserById);
 

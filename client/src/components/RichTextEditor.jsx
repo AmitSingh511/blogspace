@@ -190,7 +190,7 @@ function RichTextEditor({ content, onChange }) {
           sm:py-5
           overflow-y-auto
           overflow-x-hidden
-          break-words
+          wrap-break-word
 
           [scrollbar-width:thin]
           [scrollbar-color:rgba(129,140,248,0.45)_transparent]

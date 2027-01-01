@@ -264,7 +264,7 @@ function PostDetails() {
             </div>
 
             {/* Body */}
-            <p className="text-sm text-slate-300 mt-1 break-words">
+            <p className="text-sm text-slate-300 mt-1 wrap-break-word">
               {comment.body}
             </p>
 
@@ -364,7 +364,7 @@ function PostDetails() {
   // Loading Screen
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white">
+      <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-slate-950 via-slate-900 to-indigo-950 text-white">
         <div className="flex items-center gap-3 text-slate-400">
           <div className="w-5 h-5 border-2 border-slate-700 border-t-indigo-400 rounded-full animate-spin" />
           <span className="text-sm font-medium">Loading post...</span>
@@ -376,7 +376,7 @@ function PostDetails() {
   // Error Screen
   if (isError) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 px-4 text-white">
+      <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-slate-950 via-slate-900 to-indigo-950 px-4 text-white">
         <div className="max-w-sm w-full bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl p-6 text-center">
           <p className="text-sm font-semibold text-red-300 mb-1">
             Couldn't load this post
@@ -390,7 +390,7 @@ function PostDetails() {
   const post = data.post;
 
   return (
-    <div className="min-h-screen lg:h-dvh flex flex-col bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white">
+    <div className="min-h-screen lg:h-dvh flex flex-col bg-linear-to-br from-slate-950 via-slate-900 to-indigo-950 text-white">
       {/* Background glow effects */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -left-40 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl" />
@@ -465,7 +465,7 @@ function PostDetails() {
             {/* Featured Image */}
             {post.image && (
               <img
-                src={`${import.meta.env.VITE_API_URL}${post.image}`}
+                src={post.image}
                 alt={post.title}
                 className="w-full max-h-125 object-cover rounded-2xl my-6 border border-white/10"
               />
@@ -484,7 +484,7 @@ function PostDetails() {
                 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-white [&_h3]:mt-7 [&_h3]:mb-3
                 [&_a]:text-indigo-300 [&_a]:underline [&_a]:underline-offset-2
                 [&_pre]:max-w-full [&_pre]:overflow-x-auto
-                [&_code]:break-words
+                [&_code]:wrap-break-word
                 prose-content
               "
               dangerouslySetInnerHTML={{

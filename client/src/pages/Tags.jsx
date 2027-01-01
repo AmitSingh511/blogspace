@@ -205,7 +205,7 @@ const Tags = () => {
                 >
                   <span className="text-xs text-indigo-400 font-medium">#</span>
 
-                  <span className="text-sm font-semibold text-slate-200 group-hover:text-indigo-300 transition-colors break-words">
+                  <span className="text-sm font-semibold text-slate-200 group-hover:text-indigo-300 transition-colors wrap-break-word">
                     {tag}
                   </span>
 

@@ -276,11 +276,11 @@ function Posts({ onLogout }) {
                 {/* Author */}
                 <div className="flex items-center gap-2 mt-auto mb-5">
                   <div className="w-7 h-7 rounded-full bg-indigo-500/15 border border-indigo-400/20 text-indigo-300 text-[10px] font-bold flex items-center justify-center shrink-0">
-                    {initials(post.author.name)}
+                    {initials(post.author?.name || "Author")}
                   </div>
 
                   <p className="text-xs text-slate-400 truncate">
-                    {post.author.name}
+                    {post.author?.name || "Unknown author"}
                   </p>
                 </div>
 
